@@ -1,0 +1,34 @@
+<div class="container">
+  <div class="content">
+    <p>
+      <button type="button" (click)="createUserAccount()">Create</button> new account (<b>one</b>
+      item)
+    </p>
+
+    @if (currentUser$ | async; as currentUser) {
+      <p>
+        <b>Read</b> (<b>one</b> item): Current user is <b>{{ currentUser.name }}</b> and has e-mail
+        <b>{{ currentUser.email }}</b>
+      </p>
+    }
+
+    <p>
+      <button type="button" (click)="patchUserAccount()">Update</button> account (<b>one</b> item)
+    </p>
+
+    <p>
+      <button type="button" (click)="deleteUserAccount()">Delete</button> account (<b>one</b> item)
+    </p>
+
+    <!-- Read (entire) collection -->
+    <p>
+      <button type="button" (click)="readEntireCollection()">Read</button> (<b>entire</b> collection
+      at once)
+      @for (item of collectionOfUserAccounts$ | async; track item.id) {
+        <p>
+          User <b>{{ item.name }}</b> has e-mail <b>{{ item.email }}</b> and id <b>{{ item.id }}</b>
+        </p>
+      }
+    </p>
+  </div>
+</div>
